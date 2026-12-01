@@ -1,0 +1,43 @@
+# Roadmap and approval gates
+
+This sequencing is a proposal. Use the gate record below as the source of approval status.
+
+| Phase | Dependencies | Proposed deliverables |
+| --- | --- | --- |
+| 0A Initialization | Current authorization | Local Git, verified official integration when available, constitution draft, governance, planning and review |
+| 0B Product planning | G0 | Problem, personas, measurable workflow outcomes, requirements and proposed MVP |
+| 0C Feasibility specification | G1 | Versioned research, competitor, usability, scientific, GPU and architecture protocols |
+| 0D Feasibility execution | G2 and explicit G3 | Approved experiments, reproducible evidence and a decision review |
+| 1 Detailed design | G4 | Domain model, HLD, foundational LLD, data design, threat model, contracts, concurrency/recovery design and ADRs |
+| 2 First local workflow slice | G5, then G6/G7 for the slice | One supported model from local input through audit, controlled investigation, saved check, and candidate rerun through the CLI. Include schema validation, manifest lineage and acceptance evidence. |
+| 3 Scientific workflow extensions | Phase 2 evidence and G6/G7 per slice | Expand the audit workflow with approved metrics, statistical controls and reproducible evidence. |
+| 4 Investigation and CI extensions | Applicable prior evidence and G6/G7 per slice | Expand cohort analysis, model comparisons and regression checks through supported SDK, CLI, and CI workflows. |
+| 5 Backend and workers | Pilot decision and G6/G7 | Conditional persistence, auth, project isolation, status and durable jobs with load and recovery verification |
+| 6 User-facing application | Phase 5 contracts and G6/G7 | Conditional web workflow, accessibility and end-to-end verification |
+| 7 MLOps and operational hardening | Proven workflow and G6/G7 | Registry integration, promotion/rollback, observability and operational readiness if warranted |
+| 8 Deep learning and advanced CUDA | Separate specifications and authorization | Measured neural-network attribution and GPU paths |
+| 9 Continuous monitoring | Separate specifications and authorization | Scheduled data, performance and explanation monitoring |
+| 10 Agent reliability | Separate specifications and authorization | Trace-based investigation, replay and behavioral checks based on observable evidence |
+
+Plan increments using [vertical slices](architecture/overview.md#vertical-slice-architecture). Scientific controls, security review, regression tests, lineage and resource budgets start with the first applicable increment. Later hardening expands these practices as the deployment and evidence warrant.
+
+## Approval record
+
+| Gate | Review artifact and completion condition | Status |
+| --- | --- | --- |
+| G0 Constitution and governance | Owner approves a named revision of the constitution, AGENTS instructions, governance and tooling disposition | [Approved 2026-12-01](#g0-approval) |
+| G1 Product and MVP | Owner approves personas, workflow, scope, exclusions and product objectives | Pending |
+| G2 Requirements and feasibility protocol | Approve baseline IDs and protocols with controls, workload, resources, thresholds, privacy and evidence criteria | Pending |
+| G3 Feasibility authorization | Owner explicitly authorizes bounded experiments, tools, datasets, environment and cost | Pending |
+| G4 Feasibility evidence | Review artifacts, uncertainty, false alarms and comparative evidence. Record proceed, narrow, stop or repeat | Pending |
+| G5 Architecture and foundational ADRs | Approve design, threat boundaries, contracts to develop, and named ADR revisions | Pending |
+| G6 Feature readiness | Approve clarified spec, plan, contracts, acceptance tests, tasks and consistency review | Pending |
+| G7 Implementation authorization | Owner explicitly authorizes a feature scope and the agreed readiness revision | Pending |
+
+For each approval record owner, date, artifact revision, decision and limits. Later gates require their own records. Adopt material changes through [traceability and change control](engineering/traceability.md).
+
+### G0 approval
+
+The project owner explicitly approved G0 in the project conversation on 2026-12-01. The approval covers [constitution v0.1.0](../.specify/memory/constitution.md), the [repository instructions](../AGENTS.md) including the clarification rule, this approval process, and the [verified tooling setup](status.md#official-spec-kit-setup), using Spec Kit v1.4.5 with Codex and Python scripts.
+
+This approval authorizes Phase 0B product planning. Product scope, feasibility work, architecture decisions and implementation require their respective approvals.

@@ -1,0 +1,45 @@
+# Project status
+
+2026-12-01 · [G0 approved](roadmap.md#g0-approval). Phase 0B product planning has begun. G1 through G7 remain pending.
+
+## Environment and setup evidence
+
+| Item | Observation |
+| --- | --- |
+| Workspace | Started empty. Initialized an unborn local `main` with `git init -b main`. |
+| Git | `2.56.1.windows.1`. Sandbox account differs from repository ownership. Read-only Git verification used the workspace-specific `safe.directory` command flag. |
+| Python | `specify version` confirmed the installed CLI runs on uv-managed CPython `3.15.2`. The owner's existing `3.11.9` also meets Spec Kit's minimum, but the sandbox could not locate it. The application Python version remains open. |
+| Codex CLI | The installed OpenAI Codex desktop bundle (`26.1120.6357.0`) contains `app\resources\codex.exe`, which reported `codex-cli 0.171.0-alpha.13.2`. Use its directory on the current shell's PATH during setup. |
+| Specify | `1.4.5`. The owner's installation was used for official initialization. |
+| uv | `0.13.8`, and `uvx` resolves. |
+| GPU | GTX 1650, 4096 MiB, NVIDIA driver 581.15 in WDDM. Driver tool reported CUDA compatibility 13.0. `nvcc` was unresolved. Application runtime, build and GPU compatibility await authorized verification. |
+| Windows and local resources | Windows build 26300 reported by the shell. Windows 11, 16 GB RAM and limited SSD per handoff. CIM inventory denied access, so RAM and free disk were not independently confirmed. |
+| WSL | Launcher available and reported WSL is not installed. |
+
+## Official Spec Kit setup
+
+The initial sandbox installation attempts were blocked by socket error `10013` and Windows Application Control. After the owner installed [Spec Kit v1.4.5](https://github.com/github/spec-kit/releases/tag/v1.4.5), the command became executable in the project shell. The following command succeeded using its bundled assets. The optional Git extension was omitted.
+
+```powershell
+specify init --here --force --non-interactive --integration codex --script ps
+```
+
+`specify integration list` reported Codex as installed and default. The integration generated nine skills under `.agents/skills/`. The [canonical constitution](../.specify/memory/constitution.md) was ratified at G0 as v0.1.0.
+
+The sandbox blocked generated `.ps1` execution and writes to existing `.agents` files. After a successful trial in a temporary copy, the owner applied the official Python script upgrade in the real checkout.
+
+```powershell
+specify integration upgrade codex --script py
+```
+
+The real checkout now records `py` in both integration and init settings and retains Codex as the default. The regenerated skills reference Python scripts. With the accessible uv-managed Python `3.15.2`, the constitution resolver returned the active template and the feature creation, planning, task generation, and prerequisites scripts passed startup checks. In a shell without `python` on PATH, invoke the existing interpreter by path or add its directory to the session PATH. Interactive discovery in a fresh Codex session and full feature workflows remain unverified. WSL, CUDA, and application dependencies can wait for their respective gates.
+
+## Review priorities and risks
+
+The [pilot persona](product/vision.md) and the [first slice's](product/mvp.md) scenario, check family, execution boundary, estimator, local explanation and availability report are confirmed. The [CI policy](product/mvp.md#ci-outcome-policy) blocks a candidate on inconclusive feature timing evidence. The complete product proposal is ready for owner review at G1. Major uncertainties are differentiation, false alarms from reliability measures, changed schemas across versions, GPU package support and 4 GB VRAM, untrusted artifacts, shared-service recovery and laptop capacity. The feasibility and testing plans define how to investigate these when authorized.
+
+## Initialization verification
+
+At initialization, the scaffold preserved all 39 existing files by hash before the intentional documentation updates. Git started with an empty index and no commits or configured remote. The project retains [vertical slice architecture](architecture/overview.md#vertical-slice-architecture) in its guidance and roadmap.
+
+Application code, dependency installations, model training, feasibility experiments and deployment were outside this assignment. Scientific validity, competitor workflow advantage, GPU performance and service capacity remain unverified.

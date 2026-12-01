@@ -1,0 +1,31 @@
+# ADR-005 Model adapter architecture
+
+Date 2026-12-01 · Status **Proposed**
+
+## Context and drivers
+
+Prediction and preprocessing vary by model. Related [candidate requirements](../product/requirements.md) are FR-001, MLR-001.
+
+## Proposed decision and rationale
+
+Use a narrow adapter for one estimator with declared class, schema and output semantics. Expected benefit is explicit support boundaries.
+
+## Alternatives
+
+Direct calls reduce code. A generic plugin ABI increases compatibility work. This assessment is preliminary.
+
+## Consequences and mitigation
+
+Trade-off. Limited estimator and pipeline coverage.
+
+Mitigation. Report unsupported inputs and defer plugin discovery.
+
+## Verification and reconsideration
+
+Evidence. Test reordered classes, preprocessing and unsupported shapes.
+
+Reconsider when needed. A second adapter exposes a real contract gap.
+
+## Reference
+
+See the [planning context](../architecture/overview.md).
