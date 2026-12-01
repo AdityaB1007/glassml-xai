@@ -1,4 +1,4 @@
-# XAI Reliability Platform
+# GlassML-XAI Reliability Platform
 
 A standalone, explainability-first platform for investigating model behavior and turning findings into reproducible regression tests. The initial candidate workflow is **Explain → Verify → Investigate → Test → Monitor**, beginning with developer-owned tabular binary classifiers. Continuous monitoring is a future phase.
 
