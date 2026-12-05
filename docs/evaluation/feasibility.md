@@ -2,9 +2,50 @@
 
 Status **Proposed protocol outline**. G2 approves the versioned protocol, G3 authorizes runs, and G4 reviews evidence. The protocol will name owners, pinned versions, run budgets, effect bounds, sample sizes and pass criteria before execution.
 
+The [G1-approved first slice](../product/mvp.md) anchors the initial leakage protocol. The study will evaluate whether an engineer can use a local explanation to guide investigation, document feature availability, and save a reproducible CI check.
+
+## First leakage benchmark
+
+The owner approved starting with synthetic cases with known feature timing at the declared prediction cutoff. UCI Bank Marketing is a separate follow-up benchmark. Establish expected outcomes from the fixture's documented availability and the candidate model's required inputs. SHAP supports the investigation and carries no authority over the CI outcome.
+
+| Case | Evidence in the fixture | Expected CI result |
+| --- | --- | --- |
+| Clean | Every required input is documented as available at the cutoff. | Pass. |
+| Leaky | A required input is documented as available only after the cutoff. | Block as confirmed leakage and report the offending feature and timing evidence. |
+| Inconclusive | A required input has missing or ambiguous timing evidence and no confirmed violation is present. | Block as inconclusive and identify the evidence gap. |
+| Mixed evidence | One required input is documented as post-cutoff and a separate required input has a timing evidence gap. | Block as confirmed leakage. Report both the confirmed violation and the separate evidence gap. |
+
+### First trial pass criterion
+
+Run the first trial on CPU. It passes when all four synthetic cases produce their expected CI verdict and report the corresponding evidence or evidence gaps on replay from the documented inputs. Record elapsed time as an exploratory observation.
+
+### Feature timing evidence
+
+The first benchmark uses a versioned JSON timing record supplied by the ML engineer. It contains the declared prediction cutoff, when each required feature becomes available, and the source supporting that timing. Match required model inputs to timing entries by exact feature name. The synthetic fixtures use the same evidence structure with known timing. If the record leaves a required feature's availability unclear, apply the inconclusive or mixed-evidence rule above. The field schema and representation of the prediction context remain open.
+
+### Proposed feasibility prototype
+
+The protocol will propose a small, disposable local prototype for the synthetic cases. It follows the [vertical-slice approach](../architecture/overview.md#vertical-slice-architecture). It should let the engineer inspect one SHAP explanation, record timing evidence, save the feature-availability check, and rerun it to produce the CI result. This provides the pilot workflow for comparison with the manual baseline. G3 approval covers any prototype building and experiment execution.
+
+### Manual baseline comparison
+
+First verify the expected CI outcomes for the four synthetic cases. Then compare the pilot workflow against SHAP, manual timing notes, and a handwritten CI check. Use the same synthetic cases and timing evidence in both workflows. Measure time to the first reusable check and record any incorrect outcome or evidence gap alongside the timing measurements.
+
+The project owner is the sole engineer for the first study. They will rerun each saved check from its documented inputs to assess repeatability. Treat single-engineer timing as exploratory because familiarity and task order can affect the comparison. The [MVP criterion for a second engineer's rerun](../product/mvp.md#pilot-success-criteria) stays pending until a second engineer is available.
+
+### Remaining protocol decisions
+
+- Define the JSON fields and how the record identifies the candidate and prediction context. Specify how duplicate feature entries are treated in the protocol.
+- Specify the controlled data generator, case counts, seeds, model configuration, supported explanation settings and rerun conditions. Define expected report contents and any numerical tolerances before running the benchmark.
+- Define the same-person rerun conditions, timing boundaries, task order, and criteria for deciding whether a broader comparative study is warranted.
+- Set local runtime, memory, disk and execution budgets. Define which synthetic artifacts and results may be shared, how to identify each run, and what evidence is required for a G4 decision.
+- Map the agreed protocol and criteria to the applicable [candidate requirements](../product/requirements.md) and review that baseline at G2.
+
+## Wider feasibility questions
+
 | Question | Proposed procedure | Decision criterion |
 | --- | --- | --- |
-| Does the workflow improve on alternatives? | Compare a matched investigate-to-CI task using SHAP plus scripts and selected existing tools from the [research summary](../research/summary.md). Pin versions, input data and success criteria. Record setup time, manual steps, provenance completeness, reproducible checks and friction. Pilot with target users using a counterbalanced task order and independently repeat saved checks. | Compare against an agreed meaningful improvement in effort or repeatability while preserving diagnostic accuracy. Record unavailable features and inconclusive outcomes. |
+| Does the workflow improve on alternatives? | Start with the [single-engineer comparison](#manual-baseline-comparison). A later study can compare selected tools from the [research summary](../research/summary.md) with target users, counterbalanced task order and independent reruns. Pin versions, input data and success criteria. | Compare against an agreed meaningful improvement in effort or repeatability while preserving diagnostic accuracy. Record unavailable features and inconclusive outcomes. |
 | Are the selected metrics informative? | Reproduce selected published methods. Fix model, output, background, reference and perturbation semantics. Evaluate matched clean and deliberately defective models across seeds and valid perturbations. Report detection and false alarms with uncertainty. | Predefine acceptable effect and error bounds, and require reproducibility. Keep a metric exploratory when uncertainty crosses a decision boundary. |
 | Can the laptop run the workload? | Stage native Windows CPU smoke, then separately authorize compatibility checks and measured CPU/GPU comparisons. Assess WSL2/Linux only with sanctioned environment access. | Meet predeclared RAM, disk and elapsed-time budgets. Promote GPU paths only after bounded memory, numerical agreement and end-to-end benefit are evidenced. |
 | Will the hosted design handle contention? | If hosted work remains relevant, use representative request/job workloads to compare dispatch options and verify duplicate delivery, queue saturation, cancellation and crash recovery. | Meet the approved envelope and invariants from the [testing strategy](../testing/strategy.md). Document where the topology fails or needs rework. |
@@ -13,9 +54,9 @@ Status **Proposed protocol outline**. G2 approves the versioned protocol, G3 aut
 
 | Benchmark | Planned use and controls |
 | --- | --- |
-| Synthetic | Define the data-generating mechanism and target estimand. Use known-model attribution cases plus clean and injected proxy/shortcut controls. Include correlated inputs to distinguish generative contributions from the fitted model's conditional behavior. |
+| Synthetic | Start with the [leakage benchmark](#first-leakage-benchmark). Later studies may use known-model attribution cases and proxy/shortcut controls, including correlated inputs where relevant. |
 | OpenXAI | Reproduce one applicable tabular metric under a pinned benchmark/configuration. Check estimand and perturbation alignment before comparing results. |
-| UCI Bank Marketing | Define prediction time. Compare clean pre-call features with deliberate inclusion of post-call duration. Confirm dataset variant and a chronology-aware split. |
+| UCI Bank Marketing | Separate real-data follow-up to the synthetic leakage benchmark. Define prediction time and compare pre-call features with deliberate inclusion of post-call duration. Confirm dataset variant and a chronology-aware split. |
 | UCI Adult | Examine subgroup performance and calibration with independently trained models. Document group coverage, missing values, sample-size and privacy limits, and the limits of historical census labels. |
 | Waterbirds, Who&When, controlled agent environments | Future, independent suites for deep-learning shortcuts, agent failure localization and observable interventions/replay respectively. Confirm primary sources and benchmark terms before adoption. |
 

@@ -8,6 +8,8 @@
 - Prefer small, independently testable changes. Justify dependencies and meaningful engineering decisions. Check the agreed acceptance criteria and [Definition of Done](docs/engineering/definition-of-done.md).
 - Organize feature design and delivery around independently verifiable user workflows as described in the [architecture overview](docs/architecture/overview.md#vertical-slice-architecture).
 - Maintain requirements, design, tests, and [traceability](docs/engineering/traceability.md). Record failed checks, uncertainty, and blockers. Never fabricate findings or measurements.
-- Explain the reason for significant operations before running them. Provide concise progress updates covering changed files, meaningful discoveries, and unexpected issues. Summarize verification and unresolved items.
-- Require explicit authorization for feasibility experiments, application implementation, commits, pushes, deployment, external account or service connections, and system-level changes. Phase 0A covers tooling and planning only.
+- Before significant operations, explain the current behavior, the proposed change, and why it helps. During work, report findings and changes in approach. After each change, name the files and sections, explain what changed and why, and state what the checks established and what remains unverified.
+- For meaningful design or code changes, trace one concrete example through the affected workflow. Show the owner where to inspect it, how to verify it, and where to start if they want to make a similar change themselves. Keep routine updates brief.
+- Commit and push changes the owner has approved. Stage only that scope, verify the pushed commit, and ask when approval or publish scope is unclear.
+- Require explicit authorization for feasibility experiments, application implementation, deployment, external account or service connections, and system-level changes. Phase 0A covers tooling and planning only.
 - Keep project-specific operating rules when integrating generated tooling. Inspect extension hooks and command effects before invoking workflows that can change Git, provision resources, or publish data.

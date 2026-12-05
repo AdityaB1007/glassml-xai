@@ -26,7 +26,7 @@ Plan increments using [vertical slices](architecture/overview.md#vertical-slice-
 | Gate | Review artifact and completion condition | Status |
 | --- | --- | --- |
 | G0 Constitution and governance | Owner approves a named revision of the constitution, AGENTS instructions, governance and tooling disposition | [Approved 2026-12-01](#g0-approval) |
-| G1 Product and MVP | Owner approves personas, workflow, scope, exclusions and product objectives | Pending |
+| G1 Product and MVP | Owner approves personas, workflow, scope, exclusions and product objectives | [Approved 2026-12-02](#g1-approval) |
 | G2 Requirements and feasibility protocol | Approve baseline IDs and protocols with controls, workload, resources, thresholds, privacy and evidence criteria | Pending |
 | G3 Feasibility authorization | Owner explicitly authorizes bounded experiments, tools, datasets, environment and cost | Pending |
 | G4 Feasibility evidence | Review artifacts, uncertainty, false alarms and comparative evidence. Record proceed, narrow, stop or repeat | Pending |
@@ -41,3 +41,9 @@ For each approval record owner, date, artifact revision, decision and limits. La
 The project owner explicitly approved G0 in the project conversation on 2026-12-01. The approval covers [constitution v0.1.0](../.specify/memory/constitution.md), the [repository instructions](../AGENTS.md) including the clarification rule, this approval process, and the [verified tooling setup](status.md#official-spec-kit-setup), using Spec Kit v1.4.5 with Codex and Python scripts.
 
 This approval authorizes Phase 0B product planning. Product scope, feasibility work, architecture decisions and implementation require their respective approvals.
+
+### G1 approval
+
+The project owner explicitly approved G1 in the project conversation on 2026-12-02. The approval covers the [product vision](product/vision.md) and [MVP scope](product/mvp.md) reviewed at commit `bf5fa31eea7da1b4367857d60efa112e7627e545`, including the pilot persona, first vertical slice, CI outcomes, success criteria and deferred capabilities.
+
+This approval authorizes Phase 0C requirements and feasibility planning. G2 approves the written protocol. G3 separately authorizes experiment execution.

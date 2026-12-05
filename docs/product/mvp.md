@@ -1,6 +1,6 @@
-# Proposed MVP
+# MVP scope
 
-Status **Ready for G1 review**. The scenario, execution boundary, check family, first estimator, explanation scope and CI policy below reflect the owner's selections. The complete product proposal awaits G1 approval.
+Status **Approved at G1** on 2026-12-02. See the [approval record](../roadmap.md#g1-approval).
 
 ## First failure category
 
@@ -10,7 +10,7 @@ The first vertical slice focuses on **prediction-time leakage**, a specific form
 
 The pilot runs locally through a Python SDK and thin CLI. The CLI also runs in the engineer's existing CI environment. Shared web and hosted execution are deferred.
 
-## Candidate first release
+## First release
 
 - Support tabular binary classification with scikit-learn's `DecisionTreeClassifier` as the first estimator. A single tree makes the clean and leaky cases easier to inspect. XGBoost remains a feasibility and compatibility candidate.
 - Produce one local SHAP explanation for a selected prediction so the engineer can identify a feature to investigate.
@@ -25,7 +25,9 @@ The pilot runs locally through a Python SDK and thin CLI. The CLI also runs in t
 | Confirmed leakage | A required feature is documented as unavailable at the cutoff. | Block the candidate and report the feature and its timing evidence. |
 | Inconclusive | Missing or ambiguous timing evidence prevents the engineer from determining a required feature's availability. | Block the candidate and report which evidence needs to be supplied or clarified. |
 
-## Proposed pilot success criteria
+The [mixed-evidence rule](../evaluation/feasibility.md#first-leakage-benchmark) covers a candidate with both a confirmed violation and a separate evidence gap.
+
+## Pilot success criteria
 
 1. An ML engineer can move from a local explanation to a documented feature-availability finding and save a reusable check.
 2. The same check distinguishes a clean case with fully documented inputs available at the cutoff from a deliberately leaky case that requires a post-cutoff input. The report identifies the candidate, the offending feature and the availability evidence in the leaky case.
@@ -42,4 +44,4 @@ The pilot runs locally through a Python SDK and thin CLI. The CLI also runs in t
 
 Launching three interfaces, a hosted scheduler, a research-grade metric suite and GPU support together would test several independent hypotheses and delay validation of the key workflow. The smaller first release can compare the complete workflow with an assembled baseline while reducing storage, security and orchestration work. The trade-off is reduced accessibility to web-first users and delayed validation of shared-team workflows.
 
-The [pilot persona](vision.md) is confirmed. Preprocessing support, positive-class and output-space semantics, exact artifact contracts, handling of combined evidence gaps and confirmed violations, and scientific and data-handling protocols remain open for subsequent planning.
+The [pilot persona](vision.md) is confirmed. Preprocessing support, positive-class and output-space semantics, exact artifact contracts, and scientific and data-handling protocols remain open for subsequent planning.

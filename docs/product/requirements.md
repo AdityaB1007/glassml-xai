@@ -1,6 +1,6 @@
 # Requirements framework
 
-This document defines identifiers and initial candidates. The product requirements baseline will be established at G1/G2. Scope decisions are maintained in the [MVP proposal](mvp.md). Numeric service objectives are maintained in the [testing strategy](../testing/strategy.md).
+This document defines identifiers and initial candidates. The [MVP scope](mvp.md) was approved at G1. G2 approves the requirements baseline and feasibility protocol. Numeric service objectives are maintained in the [testing strategy](../testing/strategy.md).
 
 | Prefix | Record |
 | --- | --- |

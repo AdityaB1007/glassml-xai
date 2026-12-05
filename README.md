@@ -2,7 +2,7 @@
 
 A standalone, explainability-first platform for investigating model behavior and turning findings into reproducible regression tests. The initial candidate workflow is **Explain → Verify → Investigate → Test → Monitor**, beginning with developer-owned tabular binary classifiers. Continuous monitoring is a future phase.
 
-G0 governance is approved and Phase 0B product planning has begun. The local Git repository and official Spec Kit Codex integration are in place. Product scope, architecture, and scientific protocols are proposed. See the [project status](docs/status.md) for verification and open decisions.
+G0 governance and G1 product scope are approved. Phase 0C covers requirements and feasibility planning. See the [project status](docs/status.md) for tooling verification and open decisions.
 
 ## Start here
 

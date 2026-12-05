@@ -1,6 +1,6 @@
 # Project status
 
-2026-12-01 · [G0 approved](roadmap.md#g0-approval). Phase 0B product planning has begun. G1 through G7 remain pending.
+2026-12-05. [G0 governance](roadmap.md#g0-approval) and [G1 product scope](roadmap.md#g1-approval) are approved. Phase 0C requirements and feasibility planning is in progress. G2 through G7 remain pending.
 
 ## Environment and setup evidence
 
@@ -36,7 +36,7 @@ The real checkout now records `py` in both integration and init settings and ret
 
 ## Review priorities and risks
 
-The [pilot persona](product/vision.md) and the [first slice's](product/mvp.md) scenario, check family, execution boundary, estimator, local explanation and availability report are confirmed. The [CI policy](product/mvp.md#ci-outcome-policy) blocks a candidate on inconclusive feature timing evidence. The complete product proposal is ready for owner review at G1. Major uncertainties are differentiation, false alarms from reliability measures, changed schemas across versions, GPU package support and 4 GB VRAM, untrusted artifacts, shared-service recovery and laptop capacity. The feasibility and testing plans define how to investigate these when authorized.
+The [approved pilot](product/mvp.md) focuses on prediction-time leakage for ML engineers. G2 planning has confirmed the [synthetic benchmark and mixed-evidence rule](evaluation/feasibility.md#first-leakage-benchmark), [CPU-only trial and pass criterion](evaluation/feasibility.md#first-trial-pass-criterion), [engineer-supplied JSON timing and exact feature-name matching](evaluation/feasibility.md#feature-timing-evidence), and a [manual baseline comparison with a same-person rerun](evaluation/feasibility.md#manual-baseline-comparison). A second engineer's rerun remains pending. The protocol will include a [disposable local prototype](evaluation/feasibility.md#proposed-feasibility-prototype) for G3 consideration. The G2 review still needs the JSON fields, rerun and comparison conditions, data handling, resource limits and the requirements baseline.
 
 ## Initialization verification
 
