@@ -15,6 +15,10 @@ The owner approved starting with synthetic cases with known feature timing at th
 | Inconclusive | A required input has missing or ambiguous timing evidence and no confirmed violation is present. | Block as inconclusive and identify the evidence gap. |
 | Mixed evidence | One required input is documented as post-cutoff and a separate required input has a timing evidence gap. | Block as confirmed leakage. Report both the confirmed violation and the separate evidence gap. |
 
+### Paired synthetic trees
+
+Fit two scikit-learn `DecisionTreeClassifier` candidates on the same synthetic training rows and labels. The clean candidate receives only features available at the cutoff. The deliberately leaky candidate receives those features plus `call_duration`, which becomes available after the cutoff. Holding the rows and labels fixed lets the benchmark show how the added required input changes the CI verdict. The generator, tree settings, and evaluation row remain open.
+
 ### First trial pass criterion
 
 Run the first trial on CPU. It passes when all four synthetic cases produce their expected CI verdict and report the corresponding evidence or evidence gaps on replay from the documented inputs. Record elapsed time as an exploratory observation.
