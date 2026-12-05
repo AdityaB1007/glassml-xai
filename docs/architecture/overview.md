@@ -8,6 +8,25 @@ Organize the application around user capabilities such as auditing a model, savi
 
 Start with one narrow, end-to-end pilot path. Supply a supported local model and evaluation data, generate a reproducible finding from a controlled investigation, save one behavioral check, and rerun it against a candidate model through the CLI. Widen coverage in later slices. This gives early evidence about the product workflow and exposes contract and data gaps while the supported cases are still few. The deployment topology remains a separate decision for G5.
 
+## First slice architecture map
+
+The owner [approved this flow at G2](../roadmap.md#g2-approval) for the [v1.0 feasibility trial](../evaluation/feasibility.md#first-leakage-benchmark). The detailed product architecture, module interfaces, and artifact contracts go through G5 and G6 before product implementation.
+
+```mermaid
+flowchart TD
+    Model["Trusted local decision tree and evaluation row"] --> Explain["Local SDK or CLI: one SHAP explanation"]
+    Explain --> Engineer["ML engineer investigates the feature"]
+    Engineer --> Timing["Versioned JSON timing record"]
+    Engineer --> Saved["Saved feature-availability check"]
+    Candidate["Candidate model's required feature names"] --> Verify["CLI replay: match names and check the cutoff"]
+    Timing --> Verify
+    Saved --> Verify
+    Verify --> Report["Evidence report and machine-readable CI outcome"]
+    Report --> Gate["Existing CI: allow or block candidate"]
+```
+
+The engineer uses SHAP to guide the investigation. On replay, the saved check evaluates the candidate's required features against documented availability at the cutoff. The report preserves the basis for pass, confirmed leakage, or inconclusive outcomes. The investigation runs locally, and replay runs locally or in the engineer's existing CI environment.
+
 ## Local workflow and extension points
 
 A trusted Python process adapts fitted estimators and preprocessing, runs explainers and metrics, supports constrained investigations and behavioral checks, and produces versioned reports. The SDK exposes the workflow and the CLI maps its outcomes to human-readable and CI outputs. Apply dependency inversion where an actual replacement or test double is needed. Start with concrete implementations and small interfaces at model prediction, explanation, metric evaluation and artifact boundaries.

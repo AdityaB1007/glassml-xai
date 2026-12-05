@@ -27,7 +27,7 @@ Plan increments using [vertical slices](architecture/overview.md#vertical-slice-
 | --- | --- | --- |
 | G0 Constitution and governance | Owner approves a named revision of the constitution, AGENTS instructions, governance and tooling disposition | [Approved 2026-12-01](#g0-approval) |
 | G1 Product and MVP | Owner approves personas, workflow, scope, exclusions and product objectives | [Approved 2026-12-02](#g1-approval) |
-| G2 Requirements and feasibility protocol | Approve baseline IDs and protocols with controls, workload, resources, thresholds, privacy and evidence criteria | Pending |
+| G2 Requirements and feasibility protocol | Approve baseline IDs and protocols with controls, workload, resources, thresholds, privacy and evidence criteria | [Approved 2026-12-05](#g2-approval) |
 | G3 Feasibility authorization | Owner explicitly authorizes bounded experiments, tools, datasets, environment and cost | Pending |
 | G4 Feasibility evidence | Review artifacts, uncertainty, false alarms and comparative evidence. Record proceed, narrow, stop or repeat | Pending |
 | G5 Architecture and foundational ADRs | Approve design, threat boundaries, contracts to develop, and named ADR revisions | Pending |
@@ -47,3 +47,9 @@ This approval authorizes Phase 0B product planning. Product scope, feasibility w
 The project owner explicitly approved G1 in the project conversation on 2026-12-02. The approval covers the [product vision](product/vision.md) and [MVP scope](product/mvp.md) reviewed at commit `bf5fa31eea7da1b4367857d60efa112e7627e545`, including the pilot persona, first vertical slice, CI outcomes, success criteria and deferred capabilities.
 
 This approval authorizes Phase 0C requirements and feasibility planning. G2 approves the written protocol. G3 separately authorizes experiment execution.
+
+### G2 approval
+
+The project owner explicitly approved the G2 package on 2026-12-05. The approved revision consists of the [v1.0 feasibility protocol](evaluation/feasibility.md), the [trial requirements baseline and six evidence checks](product/requirements.md#g2-requirements-baseline), and the [first slice architecture map for the feasibility trial](architecture/overview.md#first-slice-architecture-map).
+
+The approval covers the protocol and review criteria for one fixed synthetic CPU trial. G3 separately authorizes prototype construction, isolated dependency setup, and trial execution within the protocol's limits. G4 reviews the resulting evidence before detailed product design at G5.

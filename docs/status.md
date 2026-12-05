@@ -1,6 +1,6 @@
 # Project status
 
-2026-12-05. [G0 governance](roadmap.md#g0-approval) and [G1 product scope](roadmap.md#g1-approval) are approved. Phase 0C requirements and feasibility planning is in progress. G2 through G7 remain pending.
+2026-12-05. [G0 governance](roadmap.md#g0-approval), [G1 product scope](roadmap.md#g1-approval), and the [G2 feasibility protocol](roadmap.md#g2-approval) are approved. G3 feasibility authorization is pending.
 
 ## Environment and setup evidence
 
@@ -36,7 +36,7 @@ The real checkout now records `py` in both integration and init settings and ret
 
 ## Review priorities and risks
 
-The [approved pilot](product/mvp.md) focuses on prediction-time leakage for ML engineers. G2 planning has confirmed the [synthetic benchmark and mixed-evidence rule](evaluation/feasibility.md#first-leakage-benchmark), [paired clean and leaky trees](evaluation/feasibility.md#paired-synthetic-trees), a [SHAP demonstration row that reaches a post-cutoff feature split](evaluation/feasibility.md#shap-demonstration-row), the [CPU-only trial and pass criterion](evaluation/feasibility.md#first-trial-pass-criterion), the [version 1 JSON timing record and exact feature-name matching](evaluation/feasibility.md#feature-timing-evidence), and a [manual baseline comparison with a same-person rerun](evaluation/feasibility.md#manual-baseline-comparison). A second engineer's rerun remains pending. The protocol will include a [disposable local prototype](evaluation/feasibility.md#proposed-feasibility-prototype) for G3 consideration. The G2 review still needs the fixture design, rerun and comparison conditions, data handling, resource limits and the requirements baseline.
+The approved G2 package contains the [v1.0 feasibility protocol](evaluation/feasibility.md), [requirements baseline](product/requirements.md#g2-requirements-baseline), and [feasibility architecture map](architecture/overview.md#first-slice-architecture-map). It defines one fixed synthetic dataset, paired trees, four expected CI outcomes, same-person replay, the manual comparison, resource limits and the G4 criteria. The owner's Python `3.11.9` availability and wheel installation will be checked after G3 authorization. Independent engineer replay and broader datasets remain future validation.
 
 ## Initialization verification
 

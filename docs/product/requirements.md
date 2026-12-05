@@ -29,6 +29,21 @@ Use a prefix, hyphen and three-digit sequence starting at 001 per prefix. Preser
 | MLR-001 | Reference immutable model, dataset, split, preprocessing and evaluation versions and preserve lineage for comparisons and promotion. |
 | GPU-001 | Establish CPU equivalence, agreed performance and bounded VRAM before promoting an accelerated path. |
 
+## G2 requirements baseline
+
+Status **Approved at G2** on 2026-12-05. This baseline applies to the [v1.0 trial protocol](../evaluation/feasibility.md#first-leakage-benchmark). The source is the [G1-approved MVP](mvp.md). All checks below are required for the first trial's evidence package. Timing observations are exploratory.
+
+| Test | Requirements | Evidence to review |
+| --- | --- | --- |
+| TEST-001 Four-case correctness | FR-002, SCI-002 | Expected and observed verdict, exit status, violations and gaps for each of the clean, leaky, inconclusive and mixed fixtures. Record false alerts on the clean control as a count for this trial. |
+| TEST-002 Saved check replay | FR-002, MLR-001 | A fresh process receives the saved check, candidate manifest and timing record. Its verdict and findings agree with the initial results for all four cases. |
+| TEST-003 Contract boundaries | FR-002 | Availability exactly at cutoff passes with otherwise complete evidence. Duplicate timing entries for a required name produce a gap. A manifest and timing record with different candidate IDs return exit `2`. |
+| TEST-004 Traceable explanation | FR-001, SCI-001, NFR-003 | The recorded held-out row follows the `call_duration` split. Its class `1` SHAP values reconstruct the predicted probability within `1e-6`. Record the background and settings. This covers the numerical check for one explanation. |
+| TEST-005 Run lineage and limits | SR-001, MLR-001 | The run manifest links the synthetic inputs, protocol and source hashes, dependency lock, model settings and local results. Record disk usage, peak observed memory, runtime and any limit failure. |
+| TEST-006 Manual comparison | BR-001 | Record setup and time-to-reusable-check for both workflows, replay outcomes and any errors or gaps. Interpret single-engineer times descriptively. |
+
+Independent engineer replay remains a G1 product success criterion. Numerical reproducibility across explanation runs, broader false-alert estimates, real-data validation, hosted execution and GPU evidence belong to later approved work.
+
 ## Specification standard
 
 Every requirement records its stable ID, source, owner, status, priority, rationale, scope and assumptions, measurable acceptance criteria, limits, and applicable spec and decision links. Use one externally observable obligation per requirement. Record missing inputs as open questions during clarification. A SPEC identifies actors, scenarios, error and boundary behavior, and contracts needed for verification. For research requirements include controls, comparison unit, metrics and the thresholds or decision method. For security include subject, protected resource and trust boundary. For performance include workload and environment. Use the [traceability process](../engineering/traceability.md) to review changes and promote proposed records.
