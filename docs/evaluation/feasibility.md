@@ -21,7 +21,7 @@ Fit two scikit-learn `DecisionTreeClassifier` candidates on the same synthetic t
 
 ### SHAP demonstration row
 
-Select an evaluation row whose decision path through the leaky tree includes a split on `call_duration`. Record the row identifier, split condition, and branch taken alongside the local SHAP explanation. This lets the engineer trace how that feature was used for the selected prediction. The [timing record](#feature-timing-evidence) supplies the evidence for the CI verdict.
+Scan the held-out evaluation rows in a fixed order and select the first row whose decision path through the leaky tree includes a split on `call_duration`. Select the row before inspecting SHAP values. Record the row order, selected row identifier, split condition, and branch taken alongside the local SHAP explanation. This lets the engineer reproduce the selection and trace how the feature was used for that prediction. If no held-out row qualifies, record the missing demonstration condition. The [timing record](#feature-timing-evidence) supplies the evidence for the CI verdict.
 
 ### First trial pass criterion
 
