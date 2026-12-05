@@ -21,7 +21,24 @@ Run the first trial on CPU. It passes when all four synthetic cases produce thei
 
 ### Feature timing evidence
 
-The first benchmark uses a versioned JSON timing record supplied by the ML engineer. It contains the declared prediction cutoff, when each required feature becomes available, and the source supporting that timing. Match required model inputs to timing entries by exact feature name. The synthetic fixtures use the same evidence structure with known timing. If the record leaves a required feature's availability unclear, apply the inconclusive or mixed-evidence rule above. The field schema and representation of the prediction context remain open.
+The ML engineer supplies a version 1 JSON timing record for the synthetic trial. It identifies a candidate and gives its prediction cutoff and feature availability as UTC timestamps. Each feature entry cites the source supporting its timing.
+
+```json
+{
+  "schema_version": 1,
+  "candidate_id": "tree-leaky-v1",
+  "prediction_cutoff": "2026-12-05T09:00:00Z",
+  "features": [
+    {
+      "name": "call_duration",
+      "available_at": "2026-12-05T09:12:00Z",
+      "source": "synthetic call log"
+    }
+  ]
+}
+```
+
+For each required model input, look for exactly one timing entry with the same feature name. A missing entry or multiple matches create an evidence gap. The list keeps repeated names visible to the check. When the unique entry establishes that the feature becomes available after the cutoff, report a confirmed violation. In the example, the required feature `call_duration` becomes available 12 minutes after the cutoff, so the check blocks CI as confirmed leakage. Keep evidence gaps for other required inputs in the same report under the mixed-evidence rule above.
 
 ### Proposed feasibility prototype
 
@@ -35,7 +52,7 @@ The project owner is the sole engineer for the first study. They will rerun each
 
 ### Remaining protocol decisions
 
-- Define the JSON fields and how the record identifies the candidate and prediction context. Specify how duplicate feature entries are treated in the protocol.
+- Define how each benchmark fixture identifies the fitted model, evaluation data, and prediction context associated with its timing record.
 - Specify the controlled data generator, case counts, seeds, model configuration, supported explanation settings and rerun conditions. Define expected report contents and any numerical tolerances before running the benchmark.
 - Define the same-person rerun conditions, timing boundaries, task order, and criteria for deciding whether a broader comparative study is warranted.
 - Set local runtime, memory, disk and execution budgets. Define which synthetic artifacts and results may be shared, how to identify each run, and what evidence is required for a G4 decision.
