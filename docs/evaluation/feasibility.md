@@ -19,6 +19,10 @@ The owner approved starting with synthetic cases with known feature timing at th
 
 Fit two scikit-learn `DecisionTreeClassifier` candidates on the same synthetic training rows and labels. The clean candidate receives only features available at the cutoff. The deliberately leaky candidate receives those features plus `call_duration`, which becomes available after the cutoff. Holding the rows and labels fixed lets the benchmark show how the added required input changes the CI verdict. The generator, tree settings, and evaluation row remain open.
 
+### SHAP demonstration row
+
+Select an evaluation row whose decision path through the leaky tree includes a split on `call_duration`. Record the row identifier, split condition, and branch taken alongside the local SHAP explanation. This lets the engineer trace how that feature was used for the selected prediction. The [timing record](#feature-timing-evidence) supplies the evidence for the CI verdict.
+
 ### First trial pass criterion
 
 Run the first trial on CPU. It passes when all four synthetic cases produce their expected CI verdict and report the corresponding evidence or evidence gaps on replay from the documented inputs. Record elapsed time as an exploratory observation.
