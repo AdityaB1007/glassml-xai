@@ -28,7 +28,7 @@ Plan increments using [vertical slices](architecture/overview.md#vertical-slice-
 | G0 Constitution and governance | Owner approves a named revision of the constitution, AGENTS instructions, governance and tooling disposition | [Approved 2026-12-01](#g0-approval) |
 | G1 Product and MVP | Owner approves personas, workflow, scope, exclusions and product objectives | [Approved 2026-12-02](#g1-approval) |
 | G2 Requirements and feasibility protocol | Approve baseline IDs and protocols with controls, workload, resources, thresholds, privacy and evidence criteria | [Approved 2026-12-05](#g2-approval) |
-| G3 Feasibility authorization | Owner explicitly authorizes bounded experiments, tools, datasets, environment and cost | Pending |
+| G3 Feasibility authorization | Owner explicitly authorizes bounded experiments, tools, datasets, environment and cost | [Approved 2026-12-05](#g3-approval) |
 | G4 Feasibility evidence | Review artifacts, uncertainty, false alarms and comparative evidence. Record proceed, narrow, stop or repeat | Pending |
 | G5 Architecture and foundational ADRs | Approve design, threat boundaries, contracts to develop, and named ADR revisions | Pending |
 | G6 Feature readiness | Approve clarified spec, plan, contracts, acceptance tests, tasks and consistency review | Pending |
@@ -53,3 +53,7 @@ This approval authorizes Phase 0C requirements and feasibility planning. G2 appr
 The project owner explicitly approved the G2 package on 2026-12-05. The approved revision consists of the [v1.0 feasibility protocol](evaluation/feasibility.md), the [trial requirements baseline and six evidence checks](product/requirements.md#g2-requirements-baseline), and the [first slice architecture map for the feasibility trial](architecture/overview.md#first-slice-architecture-map).
 
 The approval covers the protocol and review criteria for one fixed synthetic CPU trial. G3 separately authorizes prototype construction, isolated dependency setup, and trial execution within the protocol's limits. G4 reviews the resulting evidence before detailed product design at G5.
+
+### G3 approval
+
+The project owner explicitly authorized execution of the [v1.0 feasibility protocol](evaluation/feasibility.md) on 2026-12-05. The authorization covers the disposable local CLI, isolated Python 3.11.9 x64 Windows setup using binary wheels, the fixed synthetic CPU trial, and the owner's manual comparison. The limits are zero cost, 2 GiB for the environment and cache, 100 MiB for run artifacts, and ten minutes for the automated benchmark. Keep the prototype and raw evidence local. G4 reviews the evidence and requires a separate decision before detailed product design.

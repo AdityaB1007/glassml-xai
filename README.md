@@ -2,7 +2,7 @@
 
 A standalone, explainability-first platform for investigating model behavior and turning findings into reproducible regression tests. The initial candidate workflow is **Explain → Verify → Investigate → Test → Monitor**, beginning with developer-owned tabular binary classifiers. Continuous monitoring is a future phase.
 
-The G2 requirements baseline and feasibility protocol are approved. The local synthetic trial awaits G3 authorization. See the [project status](docs/status.md) for tooling verification and open decisions.
+The G2 requirements baseline and feasibility protocol are approved. [G3 authorizes the local synthetic trial](docs/roadmap.md#g3-approval), and G4 evidence review is pending. See the [project status](docs/status.md) for tooling verification and open decisions.
 
 ## Start here
 

@@ -1,6 +1,6 @@
 # Project status
 
-2026-12-05. [G0 governance](roadmap.md#g0-approval), [G1 product scope](roadmap.md#g1-approval), and the [G2 feasibility protocol](roadmap.md#g2-approval) are approved. G3 feasibility authorization is pending.
+2026-12-05. [G0 governance](roadmap.md#g0-approval), [G1 product scope](roadmap.md#g1-approval), and the [G2 feasibility protocol](roadmap.md#g2-approval) are approved. [G3 authorizes the bounded local trial](roadmap.md#g3-approval). G4 evidence review is pending.
 
 ## Environment and setup evidence
 
@@ -8,7 +8,7 @@
 | --- | --- |
 | Workspace | Started empty. Initialized an unborn local `main` with `git init -b main`. |
 | Git | `2.56.1.windows.1`. Sandbox account differs from repository ownership. Read-only Git verification used the workspace-specific `safe.directory` command flag. |
-| Python | `specify version` confirmed the installed CLI runs on uv-managed CPython `3.15.2`. The owner's existing `3.11.9` also meets Spec Kit's minimum, but the sandbox could not locate it. The application Python version remains open. |
+| Python | `specify version` confirmed the installed CLI runs on uv-managed CPython `3.15.2`. G3 preflight confirmed the owner's existing CPython `3.11.9` x64 in the Windows user session. The application Python version remains open. |
 | Codex CLI | The installed OpenAI Codex desktop bundle (`26.1120.6357.0`) contains `app\resources\codex.exe`, which reported `codex-cli 0.171.0-alpha.13.2`. Use its directory on the current shell's PATH during setup. |
 | Specify | `1.4.5`. The owner's installation was used for official initialization. |
 | uv | `0.13.8`, and `uvx` resolves. |
@@ -36,7 +36,7 @@ The real checkout now records `py` in both integration and init settings and ret
 
 ## Review priorities and risks
 
-The approved G2 package contains the [v1.0 feasibility protocol](evaluation/feasibility.md), [requirements baseline](product/requirements.md#g2-requirements-baseline), and [feasibility architecture map](architecture/overview.md#first-slice-architecture-map). It defines one fixed synthetic dataset, paired trees, four expected CI outcomes, same-person replay, the manual comparison, resource limits and the G4 criteria. The owner's Python `3.11.9` availability and wheel installation will be checked after G3 authorization. Independent engineer replay and broader datasets remain future validation.
+The approved G2 package contains the [v1.0 feasibility protocol](evaluation/feasibility.md), [requirements baseline](product/requirements.md#g2-requirements-baseline), and [feasibility architecture map](architecture/overview.md#first-slice-architecture-map). It defines one fixed synthetic dataset, paired trees, four expected CI outcomes, same-person replay, the manual comparison, resource limits and the G4 criteria. G4 will review the local preflight and trial evidence. Independent engineer replay and broader datasets remain future validation.
 
 ## Initialization verification
 
