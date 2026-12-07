@@ -10,6 +10,8 @@ Prediction and preprocessing vary by model. Related [candidate requirements](../
 
 Use a narrow adapter for one estimator with declared class, schema and output semantics. Expected benefit is explicit support boundaries.
 
+The owner confirmed the first-slice design basis on 2026-12-08. Support a fitted binary scikit-learn `DecisionTreeClassifier` with named tabular inputs. Use the fitted input schema to capture the candidate's required feature names. Provide the selected class and output semantics through [ADR-006](ADR-006-explainer-metric-interfaces.md). Pipeline and unnamed-input support require later design review.
+
 ## Alternatives
 
 Direct calls reduce code. A generic plugin ABI increases compatibility work. This assessment is preliminary.

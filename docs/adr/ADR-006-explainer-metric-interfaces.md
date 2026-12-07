@@ -10,6 +10,8 @@ Scientific context varies by capability. Related [candidate requirements](../pro
 
 Separate explainer and metric contracts and declare schema, reference, perturbation and output capabilities. Expected benefit is independent scientific validation.
 
+The owner confirmed the first-slice design basis on 2026-12-08. Explain the predicted probability of a class explicitly selected by the caller from the fitted classifier's classes. Use the class label to resolve the probability output. This keeps the scientific meaning stable when the class ordering differs between candidates.
+
 ## Alternatives
 
 A one-off pipeline is simpler initially. A unified plugin interface can conflate the two concerns. This assessment is preliminary.

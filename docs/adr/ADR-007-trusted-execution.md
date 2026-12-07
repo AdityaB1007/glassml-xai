@@ -10,6 +10,8 @@ Uploaded models and samples can be sensitive or executable. Related [candidate r
 
 Execute user-owned models locally and transfer only explicitly authorized results. Expected benefit is smaller remote trust boundary.
 
+The owner confirmed the first-slice design basis on 2026-12-08. The engineer passes an already-fitted model to the SDK in the engineer's Python process. The CLI saves and replays timing checks from artifacts. This keeps model loading in the engineer's workflow and permits CI execution with the check inputs alone.
+
 ## Alternatives
 
 Restricted interchange formats require validation. Sandboxing untrusted execution adds operational and security cost. This assessment is preliminary.

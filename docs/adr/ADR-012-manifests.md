@@ -10,6 +10,8 @@ Reruns need comparable identities and conditions. Related [candidate requirement
 
 Use a versioned manifest with immutable identities, environment and tolerances. Expected benefit is auditable reruns.
 
+The owner confirmed the first-slice design basis on 2026-12-08. Use the immutable model version reference supplied by the training workflow and record the extracted required feature schema in the candidate manifest. Record check input artifact digests for each replay. The training workflow is responsible for the model version's identity. An input digest identifies artifact bytes and supports repeatability checks.
+
 ## Alternatives
 
 Free-text reports are hard to replay. Full packaging adds data exposure and storage cost. This assessment is preliminary.
