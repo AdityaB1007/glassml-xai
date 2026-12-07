@@ -1,6 +1,6 @@
 # Project status
 
-2026-12-05. [G0 governance](roadmap.md#g0-approval), [G1 product scope](roadmap.md#g1-approval), and the [G2 feasibility protocol](roadmap.md#g2-approval) are approved. [G3 authorizes the bounded local trial](roadmap.md#g3-approval). G4 evidence review is pending.
+2026-12-07. [G0 governance](roadmap.md#g0-approval), [G1 product scope](roadmap.md#g1-approval), and the [G2 feasibility protocol](roadmap.md#g2-approval) are approved. [G3 authorizes the bounded local trial](roadmap.md#g3-approval). The [G4 review scope](roadmap.md#g4-review-scope) records the deferred hands-on comparison and the pending owner decision.
 
 ## Environment and setup evidence
 
