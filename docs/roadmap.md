@@ -30,7 +30,7 @@ Plan increments using [vertical slices](architecture/overview.md#vertical-slice-
 | G2 Requirements and feasibility protocol | Approve baseline IDs and protocols with controls, workload, resources, thresholds, privacy and evidence criteria | [Approved 2026-12-05](#g2-approval) |
 | G3 Feasibility authorization | Owner explicitly authorizes bounded experiments, tools, datasets, environment and cost | [Approved 2026-12-05](#g3-approval) |
 | G4 Feasibility evidence | Review artifacts, uncertainty, false alarms and comparative evidence. Record proceed, narrow, stop or repeat | [Approved 2026-12-07 for the first local slice](#g4-approval) |
-| G5 Architecture and foundational ADRs | Approve design, threat boundaries, contracts to develop, and named ADR revisions | Pending |
+| G5 Architecture and foundational ADRs | Approve design, threat boundaries, contracts to develop, and named ADR revisions | [Approved 2026-12-08 for the first local slice](#g5-approval) |
 | G6 Feature readiness | Approve clarified spec, plan, contracts, acceptance tests, tasks and consistency review | Pending |
 | G7 Implementation authorization | Owner explicitly authorizes a feature scope and the agreed readiness revision | Pending |
 
@@ -66,4 +66,8 @@ On 2026-12-07, the project owner deferred the hands-on comparison (TEST-006 in t
 
 On 2026-12-07, the project owner approved the bounded evidence review and authorized Phase 1 detailed design for the first local SDK/CLI prediction-time leakage slice. The reviewed scope was recorded at commit `105544f9e1690a2ab8ba5a86d0a38a08100e68ab` under [protocol v1.0](evaluation/feasibility.md). The approval is for this synthetic correctness and reproducibility review. TEST-006 remains deferred, and generalization remains open.
 
-The next gate, G5, reviews the design, trust boundary, and named ADR revisions. Feature readiness and implementation authorization require G6 and G7, respectively.
+### G5 approval
+
+On 2026-12-08, the project owner approved the [first local SDK/CLI slice design](architecture/first-local-slice.md) and its local trust boundary, synchronous execution, fresh report handling, and lightweight Windows/Linux CI replay. The decision covers the local-slice portions of ADR-004, ADR-005, ADR-006, ADR-007, ADR-008, and ADR-012, as recorded in the [ADR register](adr/README.md).
+
+G6 defines and reviews the feature specification, plan, contracts, acceptance tests and tasks. Application implementation requires explicit G7 authorization.

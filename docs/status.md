@@ -1,6 +1,6 @@
 # Project status
 
-2026-12-07. [G0 governance](roadmap.md#g0-approval), [G1 product scope](roadmap.md#g1-approval), and the [G2 feasibility protocol](roadmap.md#g2-approval) are approved. [G3 authorized the bounded local trial](roadmap.md#g3-approval). [G4 authorizes detailed design](roadmap.md#g4-approval) for the first local prediction-time leakage slice. G5 architecture review is pending.
+2026-12-08. [G0 through G4](roadmap.md#approval-record) are approved for their recorded scopes. [G5 approves the architecture](roadmap.md#g5-approval) for the first local prediction-time leakage slice. G6 feature readiness is pending.
 
 ## Environment and setup evidence
 

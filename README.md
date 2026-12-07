@@ -2,7 +2,7 @@
 
 A standalone, explainability-first platform for investigating model behavior and turning findings into reproducible regression tests. The initial candidate workflow is **Explain → Verify → Investigate → Test → Monitor**, beginning with developer-owned tabular binary classifiers. Continuous monitoring is a future phase.
 
-[G4 authorizes detailed design](docs/roadmap.md#g4-approval) for the first local SDK/CLI prediction-time leakage slice. See the [project status](docs/status.md) for tooling verification and open decisions.
+[G5 approves the architecture](docs/roadmap.md#g5-approval) for the first local SDK/CLI prediction-time leakage slice. See the [project status](docs/status.md) for tooling verification and open decisions.
 
 ## Start here
 

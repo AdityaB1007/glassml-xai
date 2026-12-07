@@ -1,6 +1,6 @@
 # ADR-006 Explainer and metric interfaces
 
-Date 2026-12-01 · Status **Proposed**
+Date 2026-12-01 · Status **Accepted for the first local slice** at [G5](../roadmap.md#g5-approval) on 2026-12-08. See the [accepted slice design](../architecture/first-local-slice.md#g5-review-scope) for scope.
 
 ## Context and drivers
 
