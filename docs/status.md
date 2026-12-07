@@ -1,6 +1,6 @@
 # Project status
 
-2026-12-07. [G0 governance](roadmap.md#g0-approval), [G1 product scope](roadmap.md#g1-approval), and the [G2 feasibility protocol](roadmap.md#g2-approval) are approved. [G3 authorizes the bounded local trial](roadmap.md#g3-approval). The [G4 review scope](roadmap.md#g4-review-scope) records the deferred hands-on comparison and the pending owner decision.
+2026-12-07. [G0 governance](roadmap.md#g0-approval), [G1 product scope](roadmap.md#g1-approval), and the [G2 feasibility protocol](roadmap.md#g2-approval) are approved. [G3 authorized the bounded local trial](roadmap.md#g3-approval). [G4 authorizes detailed design](roadmap.md#g4-approval) for the first local prediction-time leakage slice. G5 architecture review is pending.
 
 ## Environment and setup evidence
 
@@ -36,7 +36,7 @@ The real checkout now records `py` in both integration and init settings and ret
 
 ## Review priorities and risks
 
-The approved G2 package contains the [v1.0 feasibility protocol](evaluation/feasibility.md), [requirements baseline](product/requirements.md#g2-requirements-baseline), and [feasibility architecture map](architecture/overview.md#first-slice-architecture-map). It defines one fixed synthetic dataset, paired trees, four expected CI outcomes, same-person replay, the manual comparison, resource limits and the G4 criteria. G4 will review the local preflight and trial evidence. Independent engineer replay and broader datasets remain future validation.
+The approved G2 package contains the [v1.0 feasibility protocol](evaluation/feasibility.md), [requirements baseline](product/requirements.md#g2-requirements-baseline), and [feasibility architecture map](architecture/overview.md#first-slice-architecture-map). G4 reviewed the scoped local evidence. The [hands-on comparison](roadmap.md#g4-review-scope), independent engineer replay, and broader datasets remain future validation.
 
 ## Initialization verification
 

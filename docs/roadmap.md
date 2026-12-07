@@ -29,7 +29,7 @@ Plan increments using [vertical slices](architecture/overview.md#vertical-slice-
 | G1 Product and MVP | Owner approves personas, workflow, scope, exclusions and product objectives | [Approved 2026-12-02](#g1-approval) |
 | G2 Requirements and feasibility protocol | Approve baseline IDs and protocols with controls, workload, resources, thresholds, privacy and evidence criteria | [Approved 2026-12-05](#g2-approval) |
 | G3 Feasibility authorization | Owner explicitly authorizes bounded experiments, tools, datasets, environment and cost | [Approved 2026-12-05](#g3-approval) |
-| G4 Feasibility evidence | Review artifacts, uncertainty, false alarms and comparative evidence. Record proceed, narrow, stop or repeat | [Pending owner decision](#g4-review-scope) |
+| G4 Feasibility evidence | Review artifacts, uncertainty, false alarms and comparative evidence. Record proceed, narrow, stop or repeat | [Approved 2026-12-07 for the first local slice](#g4-approval) |
 | G5 Architecture and foundational ADRs | Approve design, threat boundaries, contracts to develop, and named ADR revisions | Pending |
 | G6 Feature readiness | Approve clarified spec, plan, contracts, acceptance tests, tasks and consistency review | Pending |
 | G7 Implementation authorization | Owner explicitly authorizes a feature scope and the agreed readiness revision | Pending |
@@ -60,4 +60,10 @@ The project owner explicitly authorized execution of the [v1.0 feasibility proto
 
 ### G4 review scope
 
-On 2026-12-07, the project owner deferred the hands-on comparison (TEST-006 in the [requirements baseline](product/requirements.md#g2-requirements-baseline)). The current review covers TEST-001 through TEST-005 for the fixed synthetic CPU trial. The [manual comparison protocol](evaluation/feasibility.md#manual-baseline-comparison) remains available for later execution. Engineer effort and comparative workflow value remain open. G4 awaits the owner's decision on whether to proceed to detailed design on this evidence.
+On 2026-12-07, the project owner deferred the hands-on comparison (TEST-006 in the [requirements baseline](product/requirements.md#g2-requirements-baseline)). The review covers TEST-001 through TEST-005 for the fixed synthetic CPU trial. The [manual comparison protocol](evaluation/feasibility.md#manual-baseline-comparison) remains available for later execution. Engineer effort and comparative workflow value remain open.
+
+### G4 approval
+
+On 2026-12-07, the project owner approved the bounded evidence review and authorized Phase 1 detailed design for the first local SDK/CLI prediction-time leakage slice. The reviewed scope was recorded at commit `105544f9e1690a2ab8ba5a86d0a38a08100e68ab` under [protocol v1.0](evaluation/feasibility.md). The approval is for this synthetic correctness and reproducibility review. TEST-006 remains deferred, and generalization remains open.
+
+The next gate, G5, reviews the design, trust boundary, and named ADR revisions. Feature readiness and implementation authorization require G6 and G7, respectively.
