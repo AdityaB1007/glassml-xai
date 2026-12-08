@@ -40,8 +40,10 @@ The explanation stage reads model and evaluation data. The replay stage requires
 ## Execution and failure handling
 
 1. During investigation, validate the fitted estimator, input schema and class selection before invoking the explainer. Record the model's class probability and the attribution reference together. An explanation error ends the investigation run with a diagnostic.
-2. During replay, validate the three input artifacts and their versions, candidate revision and cutoff before evaluating features. Fail CI on incompatible inputs or execution errors. For valid artifacts, apply the [approved CI policy](../product/mvp.md#ci-outcome-policy) and preserve the mixed-evidence outcome. A malformed timing entry attached to a specific required feature can make that feature's timing inconclusive. G6 specifies validation order and exact contract details.
-3. Use synchronous commands with a new explicit report destination per run. Publish a complete report atomically, rejecting a destination that already exists. Concurrent CI jobs use separate paths. An interrupted run should leave no success report at the requested path. A retry reuses the same immutable inputs and gets a fresh destination. Exact file-system behavior, cleanup and exit codes go through G6.
+2. During replay, validate the three input artifacts and their versions, candidate revision and cutoff before evaluating features. A malformed artifact envelope, incompatible binding, or execution error fails the run. A valid-shaped entry with unusable timing evidence for an identifiable required feature creates an evidence gap. Apply the [approved CI policy](../product/mvp.md#ci-outcome-policy), preserving a confirmed violation and separate gaps together.
+3. Use synchronous commands with a new explicit report destination per run. Publish a complete report atomically, rejecting a destination that already exists. Concurrent CI jobs use separate paths. An interruption before publication leaves no final report for that run. An interruption after publication can leave a complete report. CI advances only when that invocation exits normally with `0` and produces its expected report. A retry reuses the same immutable inputs and gets a fresh destination.
+
+The project owner approved these timing-evidence and interruption clarifications on 2026-12-08 during G6 review.
 
 ## Threat model
 
