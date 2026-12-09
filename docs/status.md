@@ -1,6 +1,6 @@
 # Project status
 
-2026-12-09. [G0 through G5](roadmap.md#approval-record) are approved for their recorded scopes. [G6 approves feature readiness](roadmap.md#g6-approval) for the first local prediction-time leakage slice. G7 implementation authorization is pending.
+2026-12-09. [G0 through G6](roadmap.md#approval-record) are approved for their recorded scopes. [G7 authorizes local implementation and verification](roadmap.md#g7-authorization) of the first prediction-time leakage slice. Product acceptance remains pending.
 
 ## Environment and setup evidence
 
