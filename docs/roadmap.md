@@ -31,7 +31,7 @@ Plan increments using [vertical slices](architecture/overview.md#vertical-slice-
 | G3 Feasibility authorization | Owner explicitly authorizes bounded experiments, tools, datasets, environment and cost | [Approved 2026-12-05](#g3-approval) |
 | G4 Feasibility evidence | Review artifacts, uncertainty, false alarms and comparative evidence. Record proceed, narrow, stop or repeat | [Approved 2026-12-07 for the first local slice](#g4-approval) |
 | G5 Architecture and foundational ADRs | Approve design, threat boundaries, contracts to develop, and named ADR revisions | [Approved 2026-12-08 for the first local slice](#g5-approval) |
-| G6 Feature readiness | Approve clarified spec, plan, contracts, acceptance tests, tasks and consistency review | Pending |
+| G6 Feature readiness | Approve clarified spec, plan, contracts, acceptance tests, tasks and consistency review | [Approved 2026-12-09 for SPEC-001](#g6-approval) |
 | G7 Implementation authorization | Owner explicitly authorizes a feature scope and the agreed readiness revision | Pending |
 
 For each approval record owner, date, artifact revision, decision and limits. Later gates require their own records. Adopt material changes through [traceability and change control](engineering/traceability.md).
@@ -71,3 +71,9 @@ On 2026-12-07, the project owner approved the bounded evidence review and author
 On 2026-12-08, the project owner approved the [first local SDK/CLI slice design](architecture/first-local-slice.md) and its local trust boundary, synchronous execution, fresh report handling, and lightweight Windows/Linux CI replay. The decision covers the local-slice portions of ADR-004, ADR-005, ADR-006, ADR-007, ADR-008, and ADR-012, as recorded in the [ADR register](adr/README.md).
 
 G6 defines and reviews the feature specification, plan, contracts, acceptance tests and tasks. Application implementation requires explicit G7 authorization.
+
+### G6 approval
+
+On 2026-12-09, the project owner approved the readiness baseline for [SPEC-001](../specs/001-prediction-time-leakage/spec.md). It includes the [implementation plan](../specs/001-prediction-time-leakage/plan.md), [SDK and CLI contracts](../specs/001-prediction-time-leakage/contracts/interfaces.md), [acceptance guide](../specs/001-prediction-time-leakage/quickstart.md), and [task traceability](../specs/001-prediction-time-leakage/tasks.md#traceability).
+
+The approved verification profile uses CPython 3.11.18. Linux replay verification uses the standard GitHub Actions `ubuntu-24.04` x64 runner and synthetic fixtures, with a filesystem check before counting publication results. Implementation awaits G7. Publishing and running the workflow require separate authorization.
