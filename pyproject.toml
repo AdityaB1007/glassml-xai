@@ -1,0 +1,24 @@
+[build-system]
+requires = ["flit_core==4.2.0"]
+build-backend = "flit_core.buildapi"
+
+[project]
+name = "glassml-xai"
+version = "0.1.0"
+description = "Local explainability and prediction-time leakage checks"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = []
+
+[project.optional-dependencies]
+investigation = [
+    "numpy==2.4.6",
+    "pandas==3.1.2",
+    "scikit-learn==1.9.1",
+    "shap==0.51.0",
+]
+
+[project.scripts]
+glassml-xai = "glassml_xai.cli:main"

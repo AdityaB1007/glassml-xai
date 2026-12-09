@@ -1,0 +1,62 @@
+name: Linux replay verification
+
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Check out the dispatched public revision
+        shell: bash
+        run: |
+          git init .
+          git fetch --depth=1 "https://github.com/${GITHUB_REPOSITORY}.git" "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+
+      - name: Verify the environment and run core-only tests
+        shell: bash
+        run: |
+          test "$(uname -m)" = x86_64
+          source /etc/os-release
+          test "$ID" = ubuntu
+          test "$VERSION_ID" = 24.04
+          echo "$PRETTY_NAME"
+          uname -sr
+          printf 'Runner image: %s\n' "${ImageVersion:-unknown}"
+          work="$(mktemp -d "$RUNNER_TEMP/glassml-replay.XXXXXXXX")"
+          export TMPDIR="$work/reports"
+          mkdir "$TMPDIR"
+          filesystem="$(findmnt --noheadings --output FSTYPE --target "$TMPDIR")"
+          printf 'Report filesystem: %s\n' "$filesystem"
+          if [[ "$filesystem" != ext4 ]]; then
+            echo "Linux publication acceptance requires local ext4."
+            exit 1
+          fi
+
+          archive='cpython-3.11.18+20261201-x86_64-unknown-linux-gnu-install_only.tar.gz'
+          curl --fail --silent --show-error --location --max-time 120 \
+            "https://github.com/astral-sh/python-build-standalone/releases/download/20261201/$archive" \
+            --output "$work/$archive"
+          printf '%s  %s\n' '5d3be3d499b5b68b95f06e310a1d79fddaad5012b0b657f292e649bda355b749' "$work/$archive" \
+            | sha256sum --check
+          tar -xzf "$work/$archive" -C "$work"
+          python="$work/python/bin/python3.11"
+          test "$("$python" --version)" = 'Python 3.11.18'
+          "$python" --version
+          "$python" -m venv "$work/build"
+          "$python" -m venv "$work/core"
+          printf '%s\n' 'flit-core==4.2.0 --hash=sha256:2bee22dc8ba89c2e35b4e1ad575e596aac945c85672dd8f3cad21b629036e044' \
+            > "$work/build-requirements.txt"
+          "$work/build/bin/python" -m pip --isolated install --index-url https://pypi.org/simple \
+            --only-binary=:all: --require-hashes --no-deps -r "$work/build-requirements.txt"
+          "$work/build/bin/python" -m flit_core.wheel --outdir "$work/wheel"
+          "$work/core/bin/python" -m pip --isolated install --no-index --no-deps "$work"/wheel/*.whl
+          "$work/core/bin/python" -c 'import importlib.util; assert all(importlib.util.find_spec(name) is None for name in ("numpy", "pandas", "sklearn", "shap"))'
+          "$work/core/bin/python" -m unittest discover -s tests/leakage -v
