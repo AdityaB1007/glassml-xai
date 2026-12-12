@@ -64,7 +64,7 @@ jobs:
           # Runtime reviewed against the PSF security announcements and the
           # OpenSSL advisory for Astral's pinned 20261201 build.
           print(f"Runtime TLS library: {ssl.OPENSSL_VERSION}", flush=True)
-          if ssl.OPENSSL_VERSION_INFO[:3] != (3, 5, 10):
+          if ssl.OPENSSL_VERSION.split()[:2] != ["OpenSSL", "3.5.10"]:
               raise SystemExit("Unexpected OpenSSL version in the pinned Python archive.")
 
           packages = {"flit-core": sys.argv[1]}
