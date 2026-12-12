@@ -56,6 +56,8 @@ This review used source documentation and existing G3 evidence. Product package 
 
 ## Linux verification route
 
+The project owner approved updating the Linux x86_64 install-only archive to Astral build `20261211` on 2026-12-12. This build keeps CPython 3.11.18 and includes liblzma 5.8.5. The approved archive SHA-256 is `e038c7241118a5a659c95520bd342a455268e2b4e1c59c0e03ff2dca98177e45`. The Windows profile retains its original runtime baseline. [Astral release assets](https://github.com/astral-sh/python-build-standalone/releases/expanded_assets/20261211) · [Astral dependency catalog](https://raw.githubusercontent.com/astral-sh/python-build-standalone/20261211/pythonbuild/downloads.json) · [XZ security advisories](https://tukaani.org/xz/#security)
+
 The owner approved the standard GitHub-hosted `ubuntu-24.04` x64 runner for synthetic Linux replay verification at G6. Pin that label. Confirm and record the actual filesystem at the report destination, the CPython build and the runner image. Run replay and publication checks from the core-only installation. If the destination fails the ext4 requirement, mark the publication acceptance check open and review the next verification route. Use synthetic fixtures and keep private inputs and evidence out of the public workflow. [GitHub-hosted runner reference](https://docs.github.com/en/actions/reference/runners/github-hosted-runners#standard-github-hosted-runners-for-public-repositories)
 
 Workflow publication and execution require separate authorization. A manually dispatched workflow must already be on the repository's default branch. [GitHub manual execution requirements](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow#configuring-a-workflow-to-run-manually)

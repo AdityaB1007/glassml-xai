@@ -40,11 +40,12 @@ jobs:
             exit 1
           fi
 
-          archive='cpython-3.11.18+20261201-x86_64-unknown-linux-gnu-install_only.tar.gz'
+          astral_build='20261211'
+          archive="cpython-3.11.18+${astral_build}-x86_64-unknown-linux-gnu-install_only.tar.gz"
           curl --fail --silent --show-error --location --max-time 120 \
-            "https://github.com/astral-sh/python-build-standalone/releases/download/20261201/$archive" \
+            "https://github.com/astral-sh/python-build-standalone/releases/download/$astral_build/$archive" \
             --output "$work/$archive"
-          printf '%s  %s\n' '5d3be3d499b5b68b95f06e310a1d79fddaad5012b0b657f292e649bda355b749' "$work/$archive" \
+          printf '%s  %s\n' 'e038c7241118a5a659c95520bd342a455268e2b4e1c59c0e03ff2dca98177e45' "$work/$archive" \
             | sha256sum --check
           tar -xzf "$work/$archive" -C "$work"
           python="$work/python/bin/python3.11"
@@ -62,7 +63,7 @@ jobs:
           from pathlib import Path
 
           # Runtime reviewed against the PSF security announcements and the
-          # OpenSSL advisory for Astral's pinned 20261201 build.
+          # OpenSSL advisory for Astral's pinned build.
           print(f"Runtime TLS library: {ssl.OPENSSL_VERSION}", flush=True)
           if ssl.OPENSSL_VERSION.split()[:2] != ["OpenSSL", "3.5.10"]:
               raise SystemExit("Unexpected OpenSSL version in the pinned Python archive.")
